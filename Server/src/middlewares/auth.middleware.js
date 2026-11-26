@@ -7,7 +7,7 @@ const auth = asyncHandler(async (req, res, next) => {
   const header = req.headers.authorization;
 
   const token =
-    req.cookies?.token ||
+    req.cookies?.accessToken ||
     (header && header.startsWith('Bearer ') ? header.split(' ')[1] : null);
 
   if (!token) {
